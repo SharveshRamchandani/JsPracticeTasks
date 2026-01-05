@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18 Number Guessing Game</title>
+</head>
+
+<body>
+    <h1>Number Guessing Game</h1>
+    <p>I have selected a random number between 1 and 10.</p>
+    <button onclick="startGame()">Start Game</button>
+
+    <script>
+        function startGame() {
+            let targetNumber = Math.floor(Math.random() * 10) + 1;
+            let attempts = 0;
+            let guess = null;
+
+            while (guess !== targetNumber) {
+                let input = prompt("Guess the number (1-10):");
+
+                if (input === null) {
+                    alert("Game Cancelled");
+                    return;
+                }
+
+                guess = parseInt(input);
+                attempts++;
+
+                if (isNaN(guess)) {
+                    alert("Please enter a valid number.");
+                } else if (guess < targetNumber) {
+                    alert("Too low! Try again.");
+                } else if (guess > targetNumber) {
+                    alert("Too high! Try again.");
+                } else {
+                    alert(`Congratulations! You guessed ${targetNumber} in ${attempts} attempts.`);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
